@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
-import mangalMartLogo from './assets/mangalmart-logo.png';
+import mangalMartLogo from './assets/mangalmart-logo.jpeg';
 import { APP_BUILD_INFO } from './config/appConfig';
 import { getDiagnosticsCopy } from './constants/diagnosticsCopy';
 import { StoreProvider, useStore } from './context/StoreContext';

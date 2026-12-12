@@ -9,7 +9,7 @@ import { Globe, Lock, Mail, User as UserIcon, X } from 'lucide-react';
 import { auth, db, firebaseInitError } from '../firebase.js';
 import { useStore } from '../context/StoreContext';
 import { translate } from '../i18n';
-import mangalMartLogo from '../assets/mangalmart-logo.png';
+import mangalMartLogo from '../assets/mangalmart-logo.jpeg';
 import type { Language } from '../types';
 
 interface AuthModalProps {

@@ -16,7 +16,7 @@ import { useStore } from '../context/StoreContext';
 import { formatNumber, formatRupee } from '../utils/format';
 import { getEffectiveUnitPrice, isDealProduct, isRegularProductPriceValid } from '../utils/pricing';
 import type { PageRoute, Product } from '../types';
-import mangalMartLogo from '../assets/mangalmart-logo.png';
+import mangalMartLogo from '../assets/mangalmart-logo.jpeg';
 import { ProductImage } from './ProductImage';
 
 interface SpeechRecognitionAlternativeLike {

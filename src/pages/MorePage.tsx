@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   User as UserIcon,
 } from 'lucide-react';
-import mangalMartLogo from '../assets/mangalmart-logo.png';
+import mangalMartLogo from '../assets/mangalmart-logo.jpeg';
 import { APP_BUILD_INFO } from '../config/appConfig';
 import { getDiagnosticsCopy } from '../constants/diagnosticsCopy';
 import { useStore } from '../context/StoreContext';
