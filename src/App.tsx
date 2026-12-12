@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
+import mangalMartLogo from './assets/mangalmart-logo.png';
 import { APP_BUILD_INFO } from './config/appConfig';
 import { getDiagnosticsCopy } from './constants/diagnosticsCopy';
 import { StoreProvider, useStore } from './context/StoreContext';
@@ -31,9 +32,7 @@ function StorefrontShell() {
     lang,
     t,
     user,
-    authLoading,
     products,
-    productsLoading,
     storeSettings,
     toasts,
     cart,
@@ -46,7 +45,6 @@ function StorefrontShell() {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [selectedPolicy, setSelectedPolicy] = useState<PolicyType>('about');
-  const [splashDismissed, setSplashDismissed] = useState(false);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [fulfillmentModalOpen, setFulfillmentModalOpen] = useState(false);
@@ -92,16 +90,6 @@ function StorefrontShell() {
     searchQuery,
     selectedCategory,
   ]);
-
-  // Lightweight branded initial splash capped at 900ms max
-  useEffect(() => {
-    if (!authLoading && !productsLoading) {
-      setSplashDismissed(true);
-      return;
-    }
-    const timer = window.setTimeout(() => setSplashDismissed(true), 900);
-    return () => window.clearTimeout(timer);
-  }, [authLoading, productsLoading]);
 
   const pushAppHistory = useCallback((tag: string) => {
     try {
@@ -316,23 +304,8 @@ function StorefrontShell() {
       storeSettings.businessRegNo?.trim()
   );
 
-  const showInitialSplash = !splashDismissed && productsLoading && products.length === 0;
-
   return (
     <div className="min-h-[100dvh] flex flex-col bg-slate-50 text-slate-900">
-      {showInitialSplash && (
-        <div
-          aria-live="polite"
-          className="fixed inset-0 z-50 bg-[#0078ad] text-white flex flex-col items-center justify-center gap-3 px-6"
-        >
-          <div className="w-16 h-16 rounded-2xl bg-white text-[#0078ad] flex items-center justify-center text-3xl font-extrabold shadow-lg">
-            ম
-          </div>
-          <p className="text-xl font-bold tracking-tight">{t('brandName')}</p>
-          <p className="text-sm text-sky-100">{t('splashLoading')}</p>
-        </div>
-      )}
-
       <Header
         currentPage={currentPage}
         searchQuery={searchQuery}
@@ -457,9 +430,16 @@ function StorefrontShell() {
         <div className="max-w-7xl mx-auto px-3 md:px-6 py-5 md:py-7 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[13px] text-slate-600">
             <div className="space-y-1.5">
-              <p className="text-sm font-bold text-slate-900">
-                {storeSettings.storeName}
-              </p>
+              <div className="flex items-center gap-2.5">
+                <img
+                  src={mangalMartLogo}
+                  alt={t('brandName')}
+                  className="w-9 h-9 rounded-lg object-cover shrink-0 ring-1 ring-slate-200"
+                />
+                <p className="text-sm font-bold text-slate-900">
+                  {storeSettings.storeName}
+                </p>
+              </div>
               <div className="flex items-start gap-1.5">
                 <MapPin className="w-4 h-4 text-[#0078ad] shrink-0 mt-0.5" />
                 <span>{storeSettings.storeAddress}</span>

@@ -16,6 +16,7 @@ import { useStore } from '../context/StoreContext';
 import { formatNumber, formatRupee } from '../utils/format';
 import { getEffectiveUnitPrice, isDealProduct, isRegularProductPriceValid } from '../utils/pricing';
 import type { PageRoute, Product } from '../types';
+import mangalMartLogo from '../assets/mangalmart-logo.png';
 import { ProductImage } from './ProductImage';
 
 interface SpeechRecognitionAlternativeLike {
@@ -396,11 +397,15 @@ export function Header({
             onContextMenu={(e) => {
               if (logoLongPressedRef.current) e.preventDefault();
             }}
-            className="flex items-center gap-2 shrink-0 text-left min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded-md cursor-pointer select-none"
+            className="flex items-center gap-[10px] shrink-0 text-left min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded-md cursor-pointer select-none"
           >
-            <div className="w-9 h-9 rounded-lg bg-white text-[#0078ad] flex items-center justify-center font-bold text-lg shadow-xs">
-              ম
-            </div>
+            <span className="w-[44px] h-[44px] rounded-[12px] overflow-hidden shrink-0 flex items-center justify-center">
+              <img
+                src={mangalMartLogo}
+                alt="MangalMart logo"
+                className="w-full h-full object-contain block"
+              />
+            </span>
             <span className="text-xl font-bold tracking-tight whitespace-nowrap">
               {t('brandName')}
             </span>
@@ -580,7 +585,7 @@ export function Header({
       </div>
 
       {/* Mobile Edge-to-Edge Sticky Header (< 768px) */}
-      <div className="md:hidden px-3 pt-1.5 pb-1.5 space-y-1.5">
+      <div className="md:hidden px-3 pt-1 pb-1.5 space-y-1">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
@@ -592,11 +597,15 @@ export function Header({
             onContextMenu={(e) => {
               if (logoLongPressedRef.current) e.preventDefault();
             }}
-            className="flex items-center gap-1.5 shrink-0 h-9 cursor-pointer select-none"
+            className="flex items-center gap-[10px] shrink-0 h-10 cursor-pointer select-none"
           >
-            <div className="w-7 h-7 rounded-md bg-white text-[#0078ad] flex items-center justify-center font-bold text-sm">
-              ম
-            </div>
+            <span className="w-[40px] h-[40px] rounded-[10px] overflow-hidden shrink-0 flex items-center justify-center">
+              <img
+                src={mangalMartLogo}
+                alt="MangalMart logo"
+                className="w-full h-full object-contain block"
+              />
+            </span>
             <span className="text-[15px] font-bold tracking-tight whitespace-nowrap leading-none">
               {t('brandName')}
             </span>

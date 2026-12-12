@@ -9,9 +9,9 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
-  Store,
   User as UserIcon,
 } from 'lucide-react';
+import mangalMartLogo from '../assets/mangalmart-logo.png';
 import { APP_BUILD_INFO } from '../config/appConfig';
 import { getDiagnosticsCopy } from '../constants/diagnosticsCopy';
 import { useStore } from '../context/StoreContext';
@@ -105,8 +105,12 @@ export function MorePage({
       {/* Store Information Card */}
       <section className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-2">
-            <Store className="w-5 h-5 text-[#0078ad]" />
+          <div className="flex items-center gap-2.5">
+            <img
+              src={mangalMartLogo}
+              alt={t('brandName')}
+              className="w-10 h-10 rounded-xl object-cover shrink-0 ring-1 ring-slate-200"
+            />
             <h2 className="text-base font-bold text-slate-900">
               {storeSettings.storeName}
             </h2>

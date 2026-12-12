@@ -9,6 +9,7 @@ import { Globe, Lock, Mail, User as UserIcon, X } from 'lucide-react';
 import { auth, db, firebaseInitError } from '../firebase.js';
 import { useStore } from '../context/StoreContext';
 import { translate } from '../i18n';
+import mangalMartLogo from '../assets/mangalmart-logo.png';
 import type { Language } from '../types';
 
 interface AuthModalProps {
@@ -141,11 +142,18 @@ export function AuthModal({ open, reason, onClose, onSuccess }: AuthModalProps) 
     >
       <div className="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[94vh] flex flex-col pb-safe">
         <div className="bg-[#0078ad] text-white px-5 py-4 flex items-start justify-between gap-3">
-          <div>
-            <h2 id="auth-modal-title" className="text-lg font-bold leading-snug">
-              {mt('authTitle')}
-            </h2>
-            <p className="text-[13px] text-sky-100 mt-0.5">{subtitle}</p>
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src={mangalMartLogo}
+              alt={mt('brandName')}
+              className="w-11 h-11 rounded-xl object-cover shrink-0 shadow-sm ring-1 ring-white/30"
+            />
+            <div className="min-w-0">
+              <h2 id="auth-modal-title" className="text-lg font-bold leading-snug">
+                {mt('authTitle')}
+              </h2>
+              <p className="text-[13px] text-sky-100 mt-0.5">{subtitle}</p>
+            </div>
           </div>
           <button
             type="button"
