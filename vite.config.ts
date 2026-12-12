@@ -4,9 +4,31 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function resolveBuildVersion(): string {
+  const explicit = process.env.VITE_BUILD_VERSION?.trim();
+  if (explicit) return explicit;
+  const sha = process.env.GITHUB_SHA?.trim();
+  if (sha) return sha.slice(0, 7);
+  try {
+    const pkgRaw = fs.readFileSync(path.resolve(__dirname, 'package.json'), 'utf8');
+    const pkg = JSON.parse(pkgRaw) as { version?: string };
+    if (pkg.version) return `v${pkg.version}`;
+  } catch {
+    // ignore
+  }
+  return 'local';
+}
+
 export default defineConfig(() => {
+  const buildVersion = resolveBuildVersion();
+  const buildTime = new Date().toISOString();
+
   return {
     base: './',
+    define: {
+      __APP_BUILD_VERSION__: JSON.stringify(buildVersion),
+      __APP_BUILD_TIME__: JSON.stringify(buildTime),
+    },
     plugins: [
       react(),
       tailwindcss(),

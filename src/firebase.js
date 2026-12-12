@@ -1,16 +1,36 @@
-import { initializeApp } from 'firebase/app';
+import { getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { FIREBASE_CONFIG_STATUS } from './config/appConfig';
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAucRg2RWoi9VCUmP226hfES9gOyaiMLNU",
-  authDomain: "mangalmart-e61c9.firebaseapp.com",
-  projectId: "mangalmart-e61c9",
-  storageBucket: "mangalmart-e61c9.firebasestorage.app",
-  messagingSenderId: "257034533381",
-  appId: "1:257034533381:web:3b1e0b82044904b9fd3a6c",
-};
+let app = null;
+let auth = null;
+let db = null;
+let firebaseInitError = FIREBASE_CONFIG_STATUS.errorMessage;
 
-export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+if (!FIREBASE_CONFIG_STATUS.ok || !FIREBASE_CONFIG_STATUS.config) {
+  console.error(
+    '[MangalMart Config] Firebase is NOT configured for this build.',
+    {
+      missingKeys: FIREBASE_CONFIG_STATUS.missingKeys,
+      errorMessage: FIREBASE_CONFIG_STATUS.errorMessage,
+    }
+  );
+} else {
+  try {
+    const existing = getApps();
+    const { databaseId, ...webConfig } = FIREBASE_CONFIG_STATUS.config;
+    app = existing.length > 0 ? existing[0] : initializeApp(webConfig);
+    auth = getAuth(app);
+    db = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    firebaseInitError = `Firebase initialization failed: ${message}`;
+    console.error('[MangalMart Config] Firebase initialization failed:', err);
+    app = null;
+    auth = null;
+    db = null;
+  }
+}
+
+export { app, auth, db, firebaseInitError };

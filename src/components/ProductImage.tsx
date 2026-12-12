@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Coffee,
   Cookie,
@@ -60,12 +60,17 @@ export function ProductImage({
   size = 'md',
 }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
-  const validSrc = src && src.trim().length > 0 && !failed;
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  const validSrc = Boolean(src && src.trim().length > 0 && !failed);
   const meta = getCategoryVisualMeta(category);
 
   if (validSrc) {
     return (
-      <div className={`relative overflow-hidden bg-slate-50/70 ${className}`}>
+      <div className={`relative overflow-hidden bg-slate-50 ${className}`}>
         <img
           src={src}
           alt={alt}
@@ -78,16 +83,18 @@ export function ProductImage({
     );
   }
 
-  const iconSize = size === 'lg' ? 'w-12 h-12' : size === 'sm' ? 'w-6 h-6' : 'w-9 h-9';
+  const iconSize = size === 'lg' ? 'w-12 h-12' : size === 'sm' ? 'w-7 h-7' : 'w-9 h-9';
 
   return (
     <div
-      className={`relative overflow-hidden flex flex-col items-center justify-center p-3 text-center ${meta.accentBg} ${meta.accentText} ${className}`}
+      className={`relative overflow-hidden flex flex-col items-center justify-center p-3 text-center bg-slate-50 ${meta.accentText} ${className}`}
       aria-label={alt}
     >
-      <CategoryIcon category={category} className={`${iconSize} opacity-75`} />
+      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${meta.accentBg}`}>
+        <CategoryIcon category={category} className={`${iconSize} opacity-80`} />
+      </div>
       {size !== 'sm' && (
-        <span className="mt-2 text-[11px] font-medium line-clamp-2 opacity-80 leading-tight max-w-[90%]">
+        <span className="mt-2 text-[13px] font-medium line-clamp-2 text-slate-600 leading-tight max-w-[90%]">
           {alt}
         </span>
       )}

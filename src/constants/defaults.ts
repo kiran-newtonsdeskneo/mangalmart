@@ -1,77 +1,36 @@
-import type { Category, StoreSettings } from '../types';
+import {
+  BASE_CATEGORY_DEFINITIONS,
+  DEFAULT_STORE_SETTINGS,
+} from '../config/appConfig';
+import type { Category } from '../types';
+import heroBannerImg from '../assets/images/hero_grocery_essentials_1797014829403.jpg';
+import catRiceDalImg from '../assets/images/cat_rice_dal_1797014828242.jpg';
+import catOilSpicesImg from '../assets/images/cat_oil_spices_1797014829590.jpg';
+import catTeaSnacksImg from '../assets/images/cat_tea_snacks_1797014828775.jpg';
+import catHouseholdImg from '../assets/images/cat_household_care_1797014829823.jpg';
 
-export const HERO_BANNER_IMAGE = '/src/assets/images/hero_grocery_essentials_1797014829403.jpg';
+export { DEFAULT_STORE_SETTINGS };
+
+export const HERO_BANNER_IMAGE = heroBannerImg;
 
 export const CATEGORY_IMAGES = {
-  riceDal: '/src/assets/images/cat_rice_dal_1797014828242.jpg',
-  oilSpices: '/src/assets/images/cat_oil_spices_1797014829590.jpg',
-  teaSnacks: '/src/assets/images/cat_tea_snacks_1797014828775.jpg',
-  household: '/src/assets/images/cat_household_care_1797014829823.jpg',
+  riceDal: catRiceDalImg,
+  oilSpices: catOilSpicesImg,
+  teaSnacks: catTeaSnacksImg,
+  household: catHouseholdImg,
 };
 
-export const DEFAULT_STORE_SETTINGS: StoreSettings = {
-  storeName: 'MangalMart (মঙ্গলমার্ট)',
-  storeAddress: 'ধূপগুড়ি বাজার রোড, মূল মার্কেট কমপ্লেক্স, ধূপগুড়ি',
-  storeMapsUrl: 'https://maps.google.com/?q=Dhupguri+Bazar',
-  deliveryAreas: [
-    'কাজিরহাট মোড়',
-    'পারকুমলাই',
-    'দিনকাটু মোড়',
-    'ধূপগুড়ি বাজার',
-    'স্টেশন পাড়া',
-  ],
-  freeDeliveryMinOrder: 499,
-  deliveryCharge: 25,
-  sameDayCutoffHour: 18,
-  appsScriptUrl: '',
+const CATEGORY_IMAGE_BY_ID: Record<string, string> = {
+  'cat-rice-dal': CATEGORY_IMAGES.riceDal,
+  'cat-oil-spices': CATEGORY_IMAGES.oilSpices,
+  'cat-tea-coffee': CATEGORY_IMAGES.teaSnacks,
+  'cat-soap-detergent': CATEGORY_IMAGES.household,
 };
 
-export const DEFAULT_CATEGORIES: Category[] = [
-  {
-    id: 'cat-rice-dal',
-    name: 'চাল ও ডাল',
-    nameEn: 'Rice & Dal',
-    image: CATEGORY_IMAGES.riceDal,
-  },
-  {
-    id: 'cat-oil-spices',
-    name: 'তেল ও মসলা',
-    nameEn: 'Oil & Spices',
-    image: CATEGORY_IMAGES.oilSpices,
-  },
-  {
-    id: 'cat-atta-flour',
-    name: 'আটা ও ময়দা',
-    nameEn: 'Atta & Flour',
-  },
-  {
-    id: 'cat-tea-coffee',
-    name: 'চা ও কফি',
-    nameEn: 'Tea & Coffee',
-    image: CATEGORY_IMAGES.teaSnacks,
-  },
-  {
-    id: 'cat-biscuits-snacks',
-    name: 'বিস্কুট ও স্ন্যাকস',
-    nameEn: 'Biscuits & Snacks',
-  },
-  {
-    id: 'cat-soap-detergent',
-    name: 'সাবান ও ডিটারজেন্ট',
-    nameEn: 'Soap & Detergent',
-    image: CATEGORY_IMAGES.household,
-  },
-  {
-    id: 'cat-personal-care',
-    name: 'পার্সোনাল কেয়ার',
-    nameEn: 'Personal Care',
-  },
-  {
-    id: 'cat-drinks-juice',
-    name: 'পানীয় ও জুস',
-    nameEn: 'Drinks & Juice',
-  },
-];
+export const DEFAULT_CATEGORIES: Category[] = BASE_CATEGORY_DEFINITIONS.map((cat) => ({
+  ...cat,
+  image: CATEGORY_IMAGE_BY_ID[cat.id],
+}));
 
 export function getCategoryVisualMeta(categoryName: string): {
   image?: string;
