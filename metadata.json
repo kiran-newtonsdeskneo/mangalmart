@@ -1,0 +1,6 @@
+{
+  "name": "MangalMart (মঙ্গলমার্ট)",
+  "description": "শহরের সর্বনিম্ন দাম • একই দিনে ডেলিভারি ও দোকান পিকআপ — Hyperlocal Grocery Store",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
